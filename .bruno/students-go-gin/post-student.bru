@@ -1,0 +1,23 @@
+meta {
+  name: post-student
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/students
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name":"joaquim",
+    "cpf": "123.456.789-09"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

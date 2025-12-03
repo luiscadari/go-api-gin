@@ -1,0 +1,24 @@
+meta {
+  name: put-student copy copy
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:8080/students
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id": 1,
+    "name": "joaquim alterado",
+    "cpf": "123.456.789-09"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
