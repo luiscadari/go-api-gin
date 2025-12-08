@@ -42,6 +42,12 @@ func PostStudent(c *gin.Context) {
 		})
 		return
 	}
+	if err := models.Validate(&student); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
 	database.DB.Create(&student)
 	c.JSON(http.StatusOK, student)
 }
@@ -64,6 +70,12 @@ func UpdateStudent(c *gin.Context) {
 			"message": "Invalid payload",
 		})
 		return
+	}
+	if err := models.Validate(&student); err != nil {
+	c.JSON(http.StatusBadRequest, gin.H{
+		"error": err.Error(),
+	})
+	return
 	}
 	database.DB.Save(&student)
 	c.JSON(200, student)
